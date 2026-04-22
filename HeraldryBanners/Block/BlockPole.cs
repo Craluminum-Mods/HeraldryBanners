@@ -16,7 +16,7 @@ public class BlockPole : BlockGeneric, IMultiBlockColSelBoxes
         ValuesByMultiblockOffset = ValuesByMultiblockOffset.FromAttributes(this);
     }
 
-    public override bool DoParticalSelection(IWorldAccessor world, BlockPos pos) => true;
+    public override bool DoPartialSelection(IWorldAccessor world, BlockPos pos) => true;
 
     public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
     {

@@ -53,11 +53,10 @@ public class BlockEntityPole : BlockEntityDisplay
         {
             if (slot.Itemstack.ItemAttributes.IsTrue("heraldryPoleStorable"))
             {
-                AssetLocation sound = slot.Itemstack?.Block?.Sounds?.Place;
-
+                SoundAttributes sound = slot.Itemstack?.Block?.Sounds?.Place ?? new SoundAttributes(AssetLocation.Create("sounds/player/build"), true);
                 if (TryPut(slot, blockSel, byPlayer))
                 {
-                    Api.World.PlaySoundAt(sound != null ? sound : new AssetLocation("sounds/player/build"), byPlayer.Entity, byPlayer, true, 16);
+                    Api.World.PlaySoundAt(sound, byPlayer.Entity, byPlayer);
                     Api.World.Logger.Audit("{0} Put 1x{1} onto Pole slotid {2} at {3}.",
                         byPlayer.PlayerName,
                         inventory[slotId].Itemstack?.Collectible.Code,
@@ -104,8 +103,8 @@ public class BlockEntityPole : BlockEntityDisplay
         ItemStack stack = inventory[slotId].TakeOut(1);
         if (byPlayer.InventoryManager.TryGiveItemstack(stack))
         {
-            AssetLocation sound = stack.Block?.Sounds?.Place;
-            Api.World.PlaySoundAt(sound != null ? sound : new AssetLocation("sounds/player/build"), byPlayer.Entity, byPlayer, true, 16);
+            SoundAttributes sound = stack.Block?.Sounds?.Place ?? new SoundAttributes(AssetLocation.Create("sounds/player/build"), true);
+            Api.World.PlaySoundAt(sound, byPlayer.Entity, byPlayer);
             Api.World.Logger.Audit("{0} Took 1x{1} from Pole slotid {2} at {3}.",
                 byPlayer.PlayerName,
                 stack.Collectible.Code,
@@ -124,7 +123,7 @@ public class BlockEntityPole : BlockEntityDisplay
         return true;
     }
 
-    protected override string getMeshCacheKey(ItemStack stack) => $"{AttributeTransformCode}-{base.getMeshCacheKey(stack)}";
+    protected override string getMeshCacheKey(ItemSlot slot) => $"{AttributeTransformCode}-{base.getMeshCacheKey(slot)}";
 
     protected override float[][] genTransformationMatrices()
     {
